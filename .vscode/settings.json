@@ -1,0 +1,13 @@
+{
+    "storybook.storyExplorer.enabled": true,
+    "storybook.storyExplorer.port": 6006,
+    "storybook.storyExplorer.url": "http://localhost:6006",
+    "storybook.storyExplorer.autoStart": false,
+    "storybook.storyExplorer.storiesGlob": "src/**/*.stories.{js,jsx,ts,tsx}",
+    "storybook.storyExplorer.configPath": ".storybook/main.ts",
+    "storyExplorer.server.internal.launchStrategy": "npm",
+    "storyExplorer.server.internal.startStorybook.command": "yarn",
+    "storyExplorer.server.internal.startStorybook.args": ["run", "storybook"],
+    "storyExplorer.server.internal.workingDirectory": ".",
+    "storyExplorer.server.internal.preferExternal": true
+}

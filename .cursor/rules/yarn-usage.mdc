@@ -1,0 +1,49 @@
+---
+alwaysApply: true
+description: Yarn package manager usage rules and best practices
+---
+
+# Yarn Package Manager Rules
+
+## Package Manager Usage
+- **ALWAYS use Yarn** as the primary package manager for this project
+- Use `yarn` commands instead of `npm` commands
+- The project has both `yarn.lock` and `package-lock.json` - prefer Yarn
+
+## Common Yarn Commands
+- `yarn install` - Install dependencies
+- `yarn add <package>` - Add new dependency
+- `yarn add -D <package>` - Add dev dependency
+- `yarn remove <package>` - Remove dependency
+- `yarn upgrade` - Upgrade dependencies
+- `yarn upgrade <package>` - Upgrade specific package
+
+## Dependency Management
+- Always use `yarn add` instead of `npm install <package>`
+- Use `yarn add -D` for development dependencies
+- Use `yarn remove` to uninstall packages
+- Run `yarn install` after pulling changes that modify [package.json](mdc:package.json)
+
+## Scripts Execution
+- Use `yarn dev` instead of `npm run dev`
+- Use `yarn build` instead of `npm run build`
+- Use `yarn lint` instead of `npm run lint`
+- Use `yarn storybook` instead of `npm run storybook`
+
+## Lock File Management
+- **NEVER** commit both `yarn.lock` and `package-lock.json`
+- If you see both files, remove `package-lock.json` and use only Yarn
+- Always commit `yarn.lock` to version control
+- Delete `package-lock.json` if it exists: `rm package-lock.json`
+
+## Best Practices
+- Use `yarn` for all package management operations
+- Keep `yarn.lock` up to date
+- Use `yarn upgrade-interactive` for selective upgrades
+- Use `yarn why <package>` to understand why a package is installed
+- Use `yarn outdated` to check for outdated packages
+
+## Troubleshooting
+- If you encounter conflicts, delete `node_modules` and `yarn.lock`, then run `yarn install`
+- Use `yarn cache clean` to clear Yarn cache if needed
+- Use `yarn check` to verify dependency integrity

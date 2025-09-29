@@ -1,0 +1,50 @@
+---
+globs: **/api/*.ts,**/model/*.ts,**/hooks/*.ts
+description: Redux Toolkit and RTK Query usage rules
+---
+
+# Redux Toolkit & RTK Query Rules
+
+## API Endpoints
+- Define all API endpoints in `shared/api/` directory
+- Use RTK Query for data fetching and caching
+- Follow RESTful conventions for endpoint naming
+- Always provide proper TypeScript types
+
+## API Structure
+```tsx
+export const entityApi = api.injectEndpoints({
+  endpoints: (builder) => ({
+    getEntities: builder.query<Entity[], void>({
+      query: () => 'entities',
+      providesTags: ['Entity'],
+    }),
+    createEntity: builder.mutation<Entity, CreateEntityRequest>({
+      query: (body) => ({
+        url: 'entities',
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Entity'],
+    }),
+  }),
+});
+```
+
+## Redux Slices
+- Keep slices focused on single entities
+- Use createSlice for state management
+- Use RTK Query hooks in components, not direct slice actions
+- Provide proper initial state and reducers
+
+## Custom Hooks
+- Create custom hooks for each entity in `shared/hooks/`
+- Wrap RTK Query hooks with additional logic
+- Provide loading, error, and data states
+- Use consistent naming: `useEntityName`
+
+## State Management
+- Use RTK Query for server state
+- Use Redux slices for client state only
+- Avoid duplicating server state in Redux
+- Use selectors for derived state

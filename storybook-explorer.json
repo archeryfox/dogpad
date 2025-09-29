@@ -1,0 +1,8 @@
+{
+  "port": 6006,
+  "url": "http://localhost:6006",
+  "storiesGlob": "src/**/*.stories.{js,jsx,ts,tsx}",
+  "configPath": ".storybook/main.ts",
+  "autoStart": false,
+  "enabled": true
+}

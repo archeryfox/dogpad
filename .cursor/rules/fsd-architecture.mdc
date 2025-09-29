@@ -1,0 +1,44 @@
+---
+alwaysApply: true
+description: Feature-Sliced Design architecture rules
+---
+
+# Feature-Sliced Design Architecture Rules
+
+This project follows Feature-Sliced Design (FSD) architecture principles. Follow these rules strictly:
+
+## Layer Structure
+- **app/** - Application initialization, providers, routing
+- **pages/** - Page components (one per route)
+- **widgets/** - Large UI blocks composed of features/entities
+- **features/** - Business functions (user actions)
+- **entities/** - Business entities (User, Event, Category, etc.)
+- **shared/** - Reusable resources (UI components, API, utilities)
+
+## Import Rules
+- Pages can import from widgets, features, entities, shared
+- Widgets can import from features, entities, shared
+- Features can import from entities, shared
+- Entities can import from shared
+- Shared cannot import from any other layer
+- No circular dependencies between layers
+
+## File Naming
+- Components: PascalCase (e.g., `EventCard.tsx`)
+- Hooks: camelCase starting with 'use' (e.g., `useAuth.ts`)
+- Files: kebab-case (e.g., `event-card.tsx`)
+- Folders: kebab-case
+
+## Segment Organization
+- **ui/** - UI components and presentation logic
+- **model/** - State management, business logic
+- **api/** - API endpoints and data fetching
+- **lib/** - Library code and utilities
+- **config/** - Configuration files
+
+## Component Structure
+Each component should have:
+- Main component file (PascalCase)
+- Index file for exports
+- TypeScript interfaces for props
+- Proper error handling and loading states
